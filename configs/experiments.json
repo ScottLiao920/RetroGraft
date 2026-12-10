@@ -1,0 +1,59 @@
+{
+  "common": {
+    "generator": "deepseek-v4-flash",
+    "maximum_output_tokens": 32000,
+    "stall_window": 3,
+    "recursive_depth": 2,
+    "recursive_budget_per_subtarget": 5,
+    "retrieved_demonstrations": 5,
+    "transport_retries": 8,
+    "reaction_checker_top_n": 100,
+    "retention_mode": "latest"
+  },
+  "benchmarks": {
+    "Easy200": {"targets": 200, "revision_cap": 40, "attempts": 2, "runs": 3},
+    "Hard190": {"targets": 190, "revision_cap": 40, "attempts": 1, "runs": 3},
+    "Pistachio-reach": {"targets": 150, "revision_cap": 15, "attempts": 5, "runs": 3},
+    "Pistachio-hard": {"targets": 100, "revision_cap": 15, "attempts": 5, "runs": 3}
+  },
+  "bounded_scaling": {
+    "selection": "targets unsolved by the corresponding base run",
+    "revision_cap": 40,
+    "attempts": 5
+  },
+  "ablations": {
+    "one_shot_rag": {"revision_cap": 1, "recursive_depth": 0},
+    "leaf_completion_only": {"revision_cap": 1, "recursive_depth": 2},
+    "revision_only": {"revision_cap": 40, "recursive_depth": 0},
+    "no_retrieval": {"retrieved_demonstrations": 0},
+    "highest_prog_retention": {"retention_mode": "highest_prog"}
+  },
+  "equal_token_controls": {
+    "hard190_all_target_cap_tokens": 2000000,
+    "hard190_end_to_end_caps": [50000, 100000, 250000],
+    "hard190_post_revision_extra_caps": [25000, 50000, 100000]
+  },
+  "sensitivity": {
+    "revision_cap": [10, 20, 30, 40],
+    "retrieved_demonstrations": [0, 2, 5, 10],
+    "generators": ["deepseek-v4-flash", "gpt-5.4", "gpt-5.4-mini", "gpt-5.5"]
+  },
+  "search_baselines": {
+    "algorithms": ["RetroStar", "MCTS"],
+    "single_step_models": ["template-MLP", "LocalRetro", "MEGAN", "Graph2Edits", "Chemformer", "RetroKNN"],
+    "expansion_top_k": 50,
+    "call_or_iteration_budget": 100,
+    "time_limit_seconds_per_target": 600
+  },
+  "blind_evaluation": {
+    "benchmark": "Hard190",
+    "alternatives": ["RetroGraft", "literature", "RetroStar-template-MLP"],
+    "items": 170,
+    "shards": 5,
+    "additional_judges": ["gpt-6-luna", "deepseek-v4.1-flash"]
+  },
+  "cost": {
+    "input_usd_per_million_tokens": 0.15,
+    "output_usd_per_million_tokens": 0.28
+  }
+}

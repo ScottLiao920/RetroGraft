@@ -1,0 +1,11 @@
+{
+  "benchmark": "Pistachio-hard",
+  "run_id": "run2",
+  "targets": 100,
+  "solved": 98,
+  "success_percent": 98.0,
+  "calls": 1655,
+  "tokens": 16973661,
+  "routes_included": true,
+  "sha256": "10e59d3c20ceb994e410c8c62d7770aaeefc8dd91ff2d19e7c7c9cd2a42c3c66"
+}

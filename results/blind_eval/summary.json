@@ -1,0 +1,31 @@
+{
+  "decisive_vote_win_rates": {
+    "Ground truth": 0.24806201550387597,
+    "Retro*+template-MLP": 0.17829457364341086,
+    "RetroGraft": 0.5736434108527132
+  },
+  "missing_answer_key": [],
+  "n_counted_votes": 170,
+  "n_outputs": 170,
+  "n_targets": 170,
+  "target_majority_counts": {
+    "Ground truth": 32,
+    "Retro*+template-MLP": 23,
+    "RetroGraft": 74,
+    "no_method_majority": 41
+  },
+  "vote_counts": {
+    "Ground truth": 32,
+    "Retro*+template-MLP": 23,
+    "RetroGraft": 74,
+    "neither": 5,
+    "tie": 36
+  },
+  "vote_win_rates": {
+    "Ground truth": 0.18823529411764706,
+    "Retro*+template-MLP": 0.13529411764705881,
+    "RetroGraft": 0.43529411764705883,
+    "neither": 0.029411764705882353,
+    "tie": 0.21176470588235294
+  }
+}

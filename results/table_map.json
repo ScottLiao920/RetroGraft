@@ -1,0 +1,42 @@
+{
+  "main_benchmark_success_and_scaling": {
+    "evidence": ["main/", "reported_results.json#main_success"],
+    "analysis": "scripts/reproduce_reported_results.py"
+  },
+  "four_level_retrieval_leakage": {
+    "evidence": "reported_results.json#four_level_leakage_percent",
+    "analysis": "scripts/analyze_retrieval_overlap.py"
+  },
+  "component_ablation": {
+    "evidence": ["ablations/", "reported_results.json#hard190_ablation_percent"],
+    "analysis": ["scripts/reproduce_reported_results.py", "scripts/run_statistical_tests.py"]
+  },
+  "equal_token_controls": {
+    "evidence": "reported_results.json#hard190_equal_token_controls",
+    "configuration": "configs/experiments.json#equal_token_controls"
+  },
+  "repair_scale_transitions": {
+    "evidence": ["reported_results.json#hard190_stage_flow", "reported_results.json#highest_prog_retention_hard190_percent"],
+    "analysis": "scripts/analyze_routes.py"
+  },
+  "revision_and_demonstration_sensitivity": {
+    "evidence": "reported_results.json#hard190_sensitivity_percent",
+    "configuration": "configs/experiments.json#sensitivity"
+  },
+  "generator_sensitivity": {
+    "evidence": ["generators/", "reported_results.json#hard190_sensitivity_percent/generator"],
+    "analysis": "scripts/reproduce_reported_results.py"
+  },
+  "blinded_three_way_comparison": {
+    "evidence": ["blind_eval/", "reported_results.json#hard190_blind_evaluation"],
+    "analysis": ["scripts/summarize_blind_eval.py", "scripts/run_statistical_tests.py"]
+  },
+  "chemcensor": {
+    "evidence": ["chemcensor_report.json", "chemcensor_baselines.json", "chemcensor_perstep.csv", "reported_results.json#hard190_chemcensor"],
+    "analysis": "scripts/evaluate_chemcensor.py"
+  },
+  "controlled_all_target_cost": {
+    "evidence": ["reported_results.json#hard190_controlled_2m_cap", "reported_results.json#hard190_cost"],
+    "analysis": "scripts/aggregate_results.py"
+  }
+}

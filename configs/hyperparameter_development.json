@@ -1,0 +1,19 @@
+{
+  "varied_in_reported_sensitivity": {
+    "revision_cap_B": {
+      "values": [10, 20, 30, 40],
+      "selection": "B=40 is the common Hard190 cap; the curve is reported to show diminishing returns rather than to select on a held-out test target."
+    },
+    "retrieved_demonstrations_k": {
+      "values": [0, 2, 5, 10],
+      "selection": "k=5 is the default; the reported sweep checks robustness and saturation."
+    }
+  },
+  "fixed_without_a_reported_sweep": {
+    "stall_window_W": {"value": 3, "criterion": "fixed control threshold"},
+    "recursive_depth_d": {"value": 2, "criterion": "fixed maximum recursion depth"},
+    "recursive_budget_B_prime": {"value": 5, "criterion": "fixed per-subtarget call cap"},
+    "reaction_checker_top_n": {"value": 100, "criterion": "follows the released LLM-Syn-Planner validity procedure"},
+    "search_expansion_top_k": {"value": 50, "criterion": "common search-baseline setting"}
+  }
+}

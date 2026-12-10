@@ -1,0 +1,62 @@
+{
+  "snapshot_name": "LLM-Syn-Planner public benchmark bundle",
+  "upstream_repository": {
+    "url": "https://github.com/zoom-wang112358/LLM-Syn-Planner.git",
+    "commit": "79141822e8e804aa82cc8373d2c212782b77fbcb",
+    "dataset_url": "https://www.dropbox.com/scl/fi/dmmypid2ooohp3freiox8/dataset.zip?rlkey=fmrhvds6fmxck2cp8h94albpc&st=8fmtxls4&dl=1",
+    "dataset_sha256": "97f6707074d9e277614223b85d3237f04062db7246d7d56b24d0f40b7ee869f9"
+  },
+  "files": {
+    "data_processed.csv": {
+      "sha256": "7c24efb48d83469fde75ac2495d9d2b3e51017855d88df445bbc23aa135cb845",
+      "purpose": "USPTO-derived reaction records"
+    },
+    "idx2template_retro.json": {
+      "sha256": "af57bc5b2888a041512a8791abc5fd2b04a189698b31a383e8d36c09df64ee17",
+      "purpose": "frozen reaction-template dictionary"
+    },
+    "inventory.pkl": {
+      "sha256": "59630ee997dc1852be99d40686c6c903b1e613d1dd35ab5b4bb47dec3c8d5d84",
+      "purpose": "fixed eMolecules-derived building-block inventory"
+    },
+    "simple_200.pkl": {
+      "sha256": "28b71be86ee017c4e46ee8de6284876c96c73b4b4afe91954b3a6b7692e4a4d7",
+      "records": 200,
+      "purpose": "Easy200 targets"
+    },
+    "routes_possible_test_hard.pkl": {
+      "sha256": "a9fdde23fc044a1ca6e2c67f24f7d713e457c303b835a5c8383eeeb5e90a4981",
+      "records": 190,
+      "purpose": "Hard190 literature routes and target roots"
+    },
+    "pistachio_reachable_targets.txt": {
+      "sha256": "94afe957a532e206d51d294e1cc899fede584030ebd261dbcea48e2da705f189",
+      "records": 150,
+      "purpose": "Pistachio-reach targets"
+    },
+    "pistachio_hard_targets.txt": {
+      "sha256": "b339c08e94c8a705131d40158f7ef247f3e7f707d51e77f69c1cb8aab3ec4235",
+      "records": 100,
+      "purpose": "Pistachio-hard targets"
+    },
+    "routes_train.pkl": {
+      "sha256": "ea7bd15a94a6531eb83c5a152fe8b3151c33a07605246cd67f2e44203bc435e4",
+      "records": 299202,
+      "purpose": "retrieval-route corpus"
+    },
+    "routes_val.pkl": {
+      "sha256": "d30d44ec1e05d76c8dd1aa08a95bc9ab40b866769bd0325c3bbc10d0d1a2562a",
+      "records": 65353,
+      "purpose": "retrieval-route corpus"
+    },
+    "routes_test.pkl": {
+      "sha256": "4124aa6b141adf9aea3390eff88fc7ee231450e7a2ca0b3c32bf6ffabe3b0a40",
+      "records": 79529,
+      "purpose": "retrieval-route corpus"
+    }
+  },
+  "provenance_noted_by_upstream": {
+    "RetroStar": "https://github.com/binghong-ml/retro_star",
+    "DESP": "https://github.com/coleygroup/desp"
+  }
+}

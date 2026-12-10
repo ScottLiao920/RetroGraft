@@ -1,0 +1,11 @@
+{
+  "benchmark": "Hard190",
+  "run_id": "gpt-5.5",
+  "targets": 190,
+  "solved": 174,
+  "success_percent": 91.57894736842105,
+  "calls": 1659,
+  "tokens": 0,
+  "routes_included": false,
+  "sha256": "b95e7ef84a7c4bfc43744664e14d048aa39b30d4ce433850b52f103c79fbe82b"
+}

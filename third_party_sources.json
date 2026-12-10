@@ -1,0 +1,21 @@
+{
+  "LLM-Syn-Planner": {
+    "url": "https://github.com/zoom-wang112358/LLM-Syn-Planner",
+    "commit": "79141822e8e804aa82cc8373d2c212782b77fbcb",
+    "role": "public benchmark bundle and LLM-planner baseline"
+  },
+  "AOT*": {
+    "url": "https://github.com/ShawnKS/AOTstar",
+    "role": "AND-OR tree LLM planning baseline compared under matched Hard190 budget"
+  },
+  "Syntheseus": {
+    "url": "https://github.com/microsoft/syntheseus",
+    "commit": "59a0ab32bbe06a626aa086a0dfb881a56fa0c72b",
+    "role": "search framework"
+  },
+  "syntheseus-retro-star-benchmark": {
+    "url": "https://github.com/AustinT/syntheseus-retro-star-benchmark",
+    "commit": "7df19831efdcd81bc8a2f6154ef175eff540fa72",
+    "role": "RetroStar template-MLP and value-function wrappers"
+  }
+}

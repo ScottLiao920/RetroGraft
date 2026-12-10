@@ -1,0 +1,11 @@
+{
+  "benchmark": "Hard190",
+  "run_id": "gpt-5.4-mini",
+  "targets": 190,
+  "solved": 178,
+  "success_percent": 93.6842105263158,
+  "calls": 1022,
+  "tokens": 0,
+  "routes_included": false,
+  "sha256": "0c10ba8b8a9fa0e5c21d32bc836cd0b0b7f265d3df2d7b2cb193d2245666fcc2"
+}

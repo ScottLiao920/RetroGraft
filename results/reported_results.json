@@ -1,0 +1,85 @@
+{
+  "main_success": {
+    "Easy200": {"run_solved": [200, 200, 200], "targets_per_run": 200, "mean_percent": 100.0, "sd_percent": 0.0, "scaled_percent": 100.0},
+    "Hard190": {"run_solved": [169, 167, 168], "targets_per_run": 190, "mean_percent": 88.4, "sd_percent": 0.5, "scaled_percent": 94.2},
+    "Pistachio-reach": {"run_solved": [150, 149, 150], "targets_per_run": 150, "mean_percent": 99.8, "sd_percent": 0.4, "scaled_percent": 100.0, "first_attempt_percent": 99.3},
+    "Pistachio-hard": {"run_solved": [97, 98, 96], "targets_per_run": 100, "mean_percent": 97.0, "sd_percent": 1.0, "scaled_percent": 99.0, "first_attempt_percent": 87.0}
+  },
+  "hard190_ablation_percent": {
+    "full_three_run_mean": 88.4,
+    "one_shot_rag": 23.7,
+    "leaf_completion_only": 39.5,
+    "revision_only": 82.6,
+    "no_retrieval": 84.7
+  },
+  "highest_prog_retention_hard190_percent": 87.4,
+  "hard190_equal_token_controls": {
+    "end_to_end_sr_percent": {
+      "50k": {"RetroGraft": 54.7, "revision_only": 51.6, "restarts": 53.2},
+      "100k": {"RetroGraft": 65.8, "revision_only": 64.7, "restarts": 62.6},
+      "250k": {"RetroGraft": 76.8, "revision_only": 74.2, "restarts": 75.8}
+    },
+    "post_revision_rescue_percent": {
+      "25k": {"leaf_grafting": 13.8, "continued_revision": 3.8, "restarts": 0.0},
+      "50k": {"leaf_grafting": 17.2, "continued_revision": 7.7, "restarts": 0.0},
+      "100k": {"leaf_grafting": 20.7, "continued_revision": 7.7, "restarts": 6.7}
+    }
+  },
+  "hard190_controlled_2m_cap": {
+    "RetroGraft": {"sr_percent": 88.4, "tokens": 229000, "usd": 0.0481},
+    "AOT*": {"sr_percent": 58.4, "tokens": 388000, "usd": 0.1001},
+    "LLM-Syn-Planner": {"sr_percent": 40.0, "tokens": 838000, "usd": 0.2156}
+  },
+  "hard190_stage_flow": {
+    "target_runs": 570,
+    "grounded_stock_incomplete": 344,
+    "resolved_by_revision": 276,
+    "not_gate_eligible_at_budget_end": 31,
+    "persisted_to_leaf_gate": 37,
+    "recovered_by_verified_graft": 9,
+    "ancestor_changing_repairs": 27,
+    "verified_reactions_preserved_percent": 73.62
+  },
+  "verifier_direct_match_percent": {
+    "exact_template": 98.68,
+    "top100_fallback": 1.32
+  },
+  "four_level_leakage_percent": {
+    "Hard190": {"scaffold": 37.4, "reaction_overlap": 20.7, "intermediate": 36.6, "single_route_full": 0.3},
+    "Pistachio-hard": {"scaffold": 34.0, "reaction_overlap": 4.2, "intermediate": 8.3, "single_route_full": 1.0}
+  },
+  "hard190_sensitivity_percent": {
+    "revision_cap": {"10": 81.1, "20": 88.9, "30": 90.0, "40": 90.5},
+    "retrieved_demonstrations": {"0": 84.7, "2": 88.4, "5": 90.5, "10": 90.0},
+    "generator": {"deepseek-v4-flash": 88.4, "gpt-5.4": 96.8, "gpt-5.4-mini": 93.7, "gpt-5.5": 91.6}
+  },
+  "hard190_blind_evaluation": {
+    "items": 170,
+    "RetroGraft": 74,
+    "literature": 32,
+    "RetroStar-template-MLP": 23,
+    "tie": 36,
+    "neither": 5,
+    "decisive_RetroGraft_percent": 57.4,
+    "additional_judges": {
+      "gpt-6-luna": {"RetroGraft": 51, "RetroStar": 27},
+      "deepseek-v4.1-flash": {"RetroGraft": 44, "RetroStar": 25}
+    }
+  },
+  "hard190_chemcensor": {
+    "retro_star_shared": 125,
+    "retro_star_mean": 4.44,
+    "RetroGraft_on_retro_star_shared_mean": 2.17,
+    "one_shot_shared": 45,
+    "one_shot_mean": 2.95,
+    "RetroGraft_on_one_shot_shared_mean": 3.11,
+    "lsp_style_shared": 38,
+    "lsp_style_mean": 0.82,
+    "RetroGraft_on_lsp_shared_mean": 2.39,
+    "RetroGraft_higher_than_lsp_style": 31
+  },
+  "hard190_cost": {
+    "RetroGraft": {"median_calls": 4, "mean_calls": 15.4, "tokens": 203464, "usd": 0.043},
+    "LLM-Syn-Planner": {"median_calls": 60, "mean_calls": 63.0, "tokens": 1002089, "usd": 0.257}
+  }
+}

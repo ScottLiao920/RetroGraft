@@ -1,0 +1,36 @@
+{
+  "one_shot_rag": {
+    "matched_targets": 190,
+    "reference_only": 122,
+    "comparator_only": 0,
+    "paired_difference_percent": 64.21052631578948,
+    "mcnemar_exact_two_sided_p": 3.76158192263132e-37
+  },
+  "leaf_completion_only": {
+    "matched_targets": 190,
+    "reference_only": 94,
+    "comparator_only": 2,
+    "paired_difference_percent": 48.421052631578945,
+    "mcnemar_exact_two_sided_p": 1.1755920753965606e-25
+  },
+  "revision_only": {
+    "matched_targets": 190,
+    "reference_only": 17,
+    "comparator_only": 7,
+    "paired_difference_percent": 5.2631578947368425,
+    "mcnemar_exact_two_sided_p": 0.06391465663909912
+  },
+  "no_retrieval": {
+    "matched_targets": 190,
+    "reference_only": 19,
+    "comparator_only": 13,
+    "paired_difference_percent": 3.1578947368421053,
+    "mcnemar_exact_two_sided_p": 0.37708558747544885
+  },
+  "blind_three_way": {
+    "decisive": 129,
+    "RetroGraft_wins": 74,
+    "chance_probability": 0.3333333333333333,
+    "one_sided_exact_binomial_p": 1.886572094893838e-08
+  }
+}

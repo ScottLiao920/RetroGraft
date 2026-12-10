@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "retrograft"
+version = "1.0.0"
+description = "RetroGraft: Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning (AAAI 2027)"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+  {name = "Chang Liao"},
+  {name = "Ying Wei"},
+  {name = "Yiping Ke"},
+]
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31",
+  "rdkit>=2023.9",
+  "rdchiral>=1.1",
+]
+
+[project.optional-dependencies]
+retrieval = [
+  "faiss-cpu>=1.7",
+  "langchain-community>=0.4,<0.5",
+  "langchain-core>=1.0,<2.0",
+]
+analysis = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+]
+data = [
+  "syntheseus==0.7.2",
+]
+test = [
+  "pytest>=8",
+]
+
+[project.urls]
+Homepage = "https://github.com/ScottLiao920/RetroGraft"
+Repository = "https://github.com/ScottLiao920/RetroGraft"
+
+[project.scripts]
+retrograft-run = "retrograft.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"

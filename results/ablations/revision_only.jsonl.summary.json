@@ -1,0 +1,11 @@
+{
+  "benchmark": "Hard190",
+  "run_id": "revision-only",
+  "targets": 190,
+  "solved": 157,
+  "success_percent": 82.63157894736842,
+  "calls": 2333,
+  "tokens": 30145436,
+  "routes_included": false,
+  "sha256": "1a1fba79cb2d0611517d4ebb8c0ec211b0a44f7a7c4c297be5c0d055ef834357"
+}

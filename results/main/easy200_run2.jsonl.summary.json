@@ -1,0 +1,11 @@
+{
+  "benchmark": "Easy200",
+  "run_id": "run2",
+  "targets": 200,
+  "solved": 200,
+  "success_percent": 100.0,
+  "calls": 548,
+  "tokens": 6038890,
+  "routes_included": true,
+  "sha256": "cadf23eac3f7c1c6280322947f2cf244579096f9a321133f80046660adae8f67"
+}

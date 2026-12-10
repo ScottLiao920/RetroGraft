@@ -1,0 +1,14 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.env
+*api_key*
+downloads/
+data/prepared/
+data/syntheseus/
+results/runtime/

@@ -1,0 +1,11 @@
+{
+  "benchmark": "Pistachio-reach",
+  "run_id": "run3",
+  "targets": 150,
+  "solved": 150,
+  "success_percent": 100.0,
+  "calls": 798,
+  "tokens": 8283606,
+  "routes_included": true,
+  "sha256": "dfba3a251591e12314f6c514945148871651b0d925b30eb4578e2858a636b2de"
+}
