@@ -4,6 +4,8 @@ Official implementation for **Verifier-Guided Multi-Scale Repair for LLM-Based R
 
 **Authors:** Chang Liao, Yiping Ke, Ying Wei
 
+**Extended Paper (Main Paper + Appendices A–E):** [extended.pdf](extended.pdf)
+
 RetroGraft formulates LLM-based multistep retrosynthesis as a budgeted, verifier-gated multi-scale repair policy over a single current route. It first runs bounded complete-route revision—allowing even template-verified ancestors to be revised when downstream leaves hit synthetic dead ends—and, at budget expiry, routes whose reactions all pass verification enter recursive leaf completion, grafting only verified subroutes.
 
 ## Package Structure
