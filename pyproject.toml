@@ -10,8 +10,8 @@ readme = "README.md"
 license = {text = "MIT"}
 authors = [
   {name = "Chang Liao"},
-  {name = "Ying Wei"},
   {name = "Yiping Ke"},
+  {name = "Ying Wei"},
 ]
 requires-python = ">=3.10"
 dependencies = [

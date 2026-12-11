@@ -2,7 +2,7 @@
 
 Official implementation for **Verifier-Guided Multi-Scale Repair for LLM-Based Retrosynthesis Planning** (AAAI 2027 Main Technical Track).
 
-**Authors:** Chang Liao, Ying Wei, Yiping Ke
+**Authors:** Chang Liao, Yiping Ke, Ying Wei
 
 RetroGraft formulates LLM-based multistep retrosynthesis as a budgeted, verifier-gated multi-scale repair policy over a single current route. It first runs bounded complete-route revision—allowing even template-verified ancestors to be revised when downstream leaves hit synthetic dead ends—and, at budget expiry, routes whose reactions all pass verification enter recursive leaf completion, grafting only verified subroutes.
 
@@ -178,7 +178,7 @@ pytest
 ```bibtex
 @inproceedings{liao2027retrograft,
   title     = {Verifier-Guided Multi-Scale Repair for {LLM}-Based Retrosynthesis Planning},
-  author    = {Liao, Chang and Wei, Ying and Ke, Yiping},
+  author    = {Liao, Chang and Ke, Yiping and Wei, Ying},
   booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
   year      = {2027}
 }
