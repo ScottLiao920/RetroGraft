@@ -4,21 +4,21 @@ Official implementation for **Verifier-Guided Multi-Scale Repair for LLM-Based R
 
 **Authors:** Chang Liao, Yiping Ke, Ying Wei
 
-**Extended Paper (Main Paper + Appendices A–E):** [extended.pdf](extended.pdf)
+**Extended Paper (Main Paper + Appendices A–E):** [arXiv:2612.17986](https://arxiv.org/abs/2612.17986) | [extended.pdf](extended.pdf)
 
-RetroGraft formulates LLM-based multistep retrosynthesis as a budgeted, verifier-gated multi-scale repair policy over a single current route. It first runs bounded complete-route revision—allowing even template-verified ancestors to be revised when downstream leaves hit synthetic dead ends—and, at budget expiry, routes whose reactions all pass verification enter recursive leaf completion, grafting only verified subroutes.
+RetroGraft builds on verifier-separated failure modes with a budgeted, verifier-gated multi-scale repair policy over a single route. It first runs bounded complete-route revision (so even template-verified ancestors can change when downstream leaves hit synthetic dead ends); once the revision budget expires, reaction-grounded routes enter recursive leaf completion and graft only verified subroutes.
 
 ## Package Structure
 
-- `src/retrograft/planner.py` — `RetroGraftPlanner`, `PlannerConfig` (including `max_total_tokens` and `retention_mode`), and `parse_route`
-- `src/retrograft/verifier.py` — `RouteVerifier`, `VerificationResult`, and `StepResult` (`exact` vs. `fallback` reaction match mode)
-- `src/retrograft/chemistry.py` — `TemplateReactionChecker`, `StockCatalog`, and `canonicalize_smiles`
-- `src/retrograft/retrieval.py` — `FaissRouteRetriever` and `MorganEmbeddings`
-- `src/retrograft/hints.py` — `HintProvider`, `ReactionDatabase` (zero-call USPTO fast path), and `LocalRetroClient`
-- `src/retrograft/llm.py` — `OpenAICompatibleChatClient`, `CodexExecChatClient`, and `UsageRecord`
-- `src/retrograft/cli.py` — `retrograft-run` CLI entry point
-- `scripts/` — public data setup, cache/index builders, four-level leakage audit, route/cost analysis, ChemCensor, and blinded evaluation
-- `tests/` — unit tests for planner, verifier, I/O, and analysis scripts
+- `src/retrograft/planner.py`: `RetroGraftPlanner`, `PlannerConfig` (including `max_total_tokens` and `retention_mode`), and `parse_route`
+- `src/retrograft/verifier.py`: `RouteVerifier`, `VerificationResult`, and `StepResult` (`exact` vs. `fallback` reaction match mode)
+- `src/retrograft/chemistry.py`: `TemplateReactionChecker`, `StockCatalog`, and `canonicalize_smiles`
+- `src/retrograft/retrieval.py`: `FaissRouteRetriever` and `MorganEmbeddings`
+- `src/retrograft/hints.py`: `HintProvider`, `ReactionDatabase` (zero-call USPTO fast path), and `LocalRetroClient`
+- `src/retrograft/llm.py`: `OpenAICompatibleChatClient`, `CodexExecChatClient`, and `UsageRecord`
+- `src/retrograft/cli.py`: `retrograft-run` CLI entry point
+- `scripts/`: public data setup, cache/index builders, four-level leakage audit, route/cost analysis, ChemCensor, and blinded evaluation
+- `tests/`: unit tests for planner, verifier, I/O, and analysis scripts
 
 See [MANIFEST.md](MANIFEST.md) for the complete mapping from paper tables/sections to code and result files.
 
@@ -136,10 +136,10 @@ retrograft-run \
 
 | Experiment | CLI flags (relative to Hard190 base) |
 |---|---|
-| One-shot RAG | `--budget 1 --max-depth 0` |
-| Leaf completion only | `--budget 1 --max-depth 2` |
-| Revision only | `--max-depth 0` |
-| No retrieval | `--rag-k 0` (omit `--route-index`) |
+| RetroGraft - repair (one-shot RAG) | `--budget 1 --max-depth 0` |
+| RetroGraft - route revision (B=1) | `--budget 1 --max-depth 2` |
+| RetroGraft - leaf completion (d=0) | `--max-depth 0` |
+| RetroGraft - retrieval (k=0) | `--rag-k 0` (omit `--route-index`) |
 | Equal-token controls (50k / 100k / 250k / 2M) | `--max-total-tokens 50000` (or `100000`, `250000`, `2000000`) |
 | Highest-progress retention control | `--retention highest_prog` |
 
